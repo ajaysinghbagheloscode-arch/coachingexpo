@@ -55,7 +55,7 @@ function AppNavigator() {
             headerShown: false,
           }}
         />
-        {/* <Stack.Screen
+        <Stack.Screen
           name="chapters/[chapter]"
           options={{
             headerShown:true,
@@ -109,7 +109,7 @@ function AppNavigator() {
           options={{
             headerTitle:"App Settings"
           }}
-        /> */}
+        />
       </Stack>
     </ThemeProvider>
   );
