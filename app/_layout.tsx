@@ -13,7 +13,7 @@ function AppNavigator() {
   // Determine initial route based on authentication status
   const getInitialRoute = () => {
     if (isLoading) {
-      return 'onboarding/WelcomeScreen' // Show loading screen
+      return 'index' // Show loading screen
     }
     if (isAuthenticated) {
       return '(tabs)' // Go to main app
@@ -26,7 +26,7 @@ function AppNavigator() {
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <Stack initialRouteName={getInitialRoute()}>
         <Stack.Screen
-          name="onboarding/WelcomeScreen"
+          name="index"
           options={{
             headerShown: false,
           }}
