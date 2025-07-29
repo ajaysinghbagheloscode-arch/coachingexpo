@@ -110,6 +110,13 @@ function AppNavigator() {
             headerTitle:"App Settings"
           }}
         />
+        <Stack.Screen
+          name="lecture-detail"
+          options={{
+            headerShown: true,
+            title: 'Lecture Detail',
+          }}
+        />
       </Stack>
     </ThemeProvider>
   );

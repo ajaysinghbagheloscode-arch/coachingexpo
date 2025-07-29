@@ -21,7 +21,17 @@ export default function CurriculumScreen({ curriculumData }: { curriculumData: a
         {subject?.lectures.map((lecture: any) => (
           <Pressable
             key={lecture.id}
-            onPress={() => {}}
+            onPress={() => router.push({
+              pathname: '/lecture-detail',
+              params: {
+                title: lecture.lectureTitle,
+                video: Array.isArray(lecture.video) ? lecture.video[0] : lecture.video,
+                notes: lecture.notes || '',
+                description: lecture.description || '',
+                assignment: lecture.assignment || '',
+                test: lecture.test || '',
+              }
+            })}
             style={styles.card}
           >
             <View style={styles.cardContent}>
@@ -46,50 +56,27 @@ export default function CurriculumScreen({ curriculumData }: { curriculumData: a
 
   return (
     <View style={styles.container}>
-      <View style={styles.tabRow}>
-        {['All Classes', 'Tests'].map(tab => (
+      <ScrollView contentContainerStyle={styles.section}>
+        <Text style={styles.sectionTitle}>Subjects</Text>
+        <Text style={styles.sectionSubtitle}>Select your subject and start learning</Text>
+        {subjects.map((subject: any) => (
           <Pressable
-            key={tab}
-            style={[styles.tabButton, activeTab === tab && styles.activeTab]}
-            onPress={() => setActiveTab(tab)}
+            key={subject.id}
+            onPress={() => setExpandedSubject(subject.subjectTitle)}
+            style={styles.card}
           >
-            <Text style={[styles.tabText, activeTab === tab && styles.activeTabText]}>
-              {tab}
-            </Text>
+            <View style={styles.cardContent}>
+              <View style={styles.icon}>
+                <Text style={styles.iconText}>{subject.subjectTitle[0]}</Text>
+              </View>
+              <View>
+                <Text style={styles.lectureTitle}>{subject.subjectTitle}</Text>
+                <Text style={styles.lectureDetails}>{subject.lectures.length} Lectures</Text>
+              </View>
+            </View>
           </Pressable>
         ))}
-      </View>
-
-      {activeTab === 'All Classes' && (
-        <ScrollView contentContainerStyle={styles.section}>
-          <Text style={styles.sectionTitle}>Subjects</Text>
-          <Text style={styles.sectionSubtitle}>Select your subject and start learning</Text>
-          {subjects.map((subject: any) => (
-            <Pressable
-              key={subject.id}
-              onPress={() => setExpandedSubject(subject.subjectTitle)}
-              style={styles.card}
-            >
-              <View style={styles.cardContent}>
-                <View style={styles.icon}>
-                  <Text style={styles.iconText}>{subject.subjectTitle[0]}</Text>
-                </View>
-                <View>
-                  <Text style={styles.lectureTitle}>{subject.subjectTitle}</Text>
-                  <Text style={styles.lectureDetails}>{subject.lectures.length} Lectures</Text>
-                </View>
-              </View>
-            </Pressable>
-          ))}
-        </ScrollView>
-      )}
-
-      {activeTab === 'Tests' && (
-        <View style={styles.testsSection}>
-          <Text style={styles.testsTitle}>Tests Coming Soon!</Text>
-          <Text style={styles.lectureDetails}>Stay tuned for upcoming tests and assessments.</Text>
-        </View>
-      )}
+      </ScrollView>
     </View>
   );
 }
